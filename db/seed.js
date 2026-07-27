@@ -19,13 +19,37 @@ async function main() {
   await dataSource.initialize()
   await clearAll()
 
-  // ============================================================
-  // TODO（課堂）：種資料
-  //   1. 先種「被指著」的表：SKILL 三筆（重訓、瑜珈、飛輪）、USER 兩位教練
-  //   2. 再種 COURSE 四堂課——relation 直接塞整個物件：
-  //      courseRepo.save({ name: '...', User: 教練, Skill: 技能 })
-  //   3. CreditPackage 三筆（單表示範用）
-  // ============================================================
+  const skillRepo = dataSource.getRepository('Skill')
+  const userRepo = dataSource.getRepository('User')
+  const courseRepo = dataSource.getRepository('Course')
+  const packageRepo = dataSource.getRepository('CreditPackage')
+
+  // 1. 先種「被指著」的表：SKILL、USER（COURSE 的外來鍵指著它們）
+  const [weight, yoga, cycling] = await skillRepo.save([
+    { name: '重訓' },
+    { name: '瑜珈' },
+    { name: '飛輪' },
+  ])
+
+  const [hagrid, mei] = await userRepo.save([
+    { name: '海格教練', email: 'coach1@livefit.tw', role: 'COACH' },
+    { name: '小美教練', email: 'coach2@livefit.tw', role: 'COACH' },
+  ])
+
+  // 2. 再種 COURSE：relation 直接塞整個物件，TypeORM 自己把 id 填進 user_id / skill_id
+  await courseRepo.save([
+    { name: '肌力入門班', description: '從零開始的重量訓練', start_at: '2026-08-03 19:00:00', end_at: '2026-08-03 20:30:00', max_participants: 10, User: hagrid, Skill: weight },
+    { name: '週末飛輪', description: '汗水淋漓的有氧時光', start_at: '2026-08-08 10:00:00', end_at: '2026-08-08 11:00:00', max_participants: 20, User: mei, Skill: cycling },
+    { name: '晨間瑜珈', description: '喚醒身體的一天', start_at: '2026-08-05 07:00:00', end_at: '2026-08-05 08:00:00', max_participants: 15, User: mei, Skill: yoga },
+    { name: '核心特訓', description: '腹肌是練出來的', start_at: '2026-08-06 19:00:00', end_at: '2026-08-06 20:00:00', max_participants: 12, User: hagrid, Skill: weight },
+  ])
+
+  // 3. 組合包（單表，跟上面三張沒關聯）
+  await packageRepo.save([
+    { name: '7 堂組合包方案', credit_amount: 7, price: 1400 },
+    { name: '14 堂組合包方案', credit_amount: 14, price: 2520 },
+    { name: '21 堂組合包方案', credit_amount: 21, price: 4800 },
+  ])
 
   console.log('🌱 seed 完成')
   await dataSource.destroy()
