@@ -7,8 +7,8 @@
  * @class
  * @implements {MigrationInterface}
  */
-module.exports = class Init1785167967065 {
-    name = 'Init1785167967065'
+module.exports = class Init1785308893120 {
+    name = 'Init1785308893120'
 
     /**
      * @param {QueryRunner} queryRunner
