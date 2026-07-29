@@ -5,8 +5,7 @@
  */
 const { dataSource } = require('./data-source')
 
-/** 清空：被 FK 指著的表最後刪（先刪 COURSE，再 USER / SKILL）。
- *  不用 clear()（TRUNCATE 會被 FK 擋）、不用 delete({})（TypeORM 拒絕空條件）。 */
+/** 清空：被 FK 指著的表最後刪（先刪 COURSE，再 USER / SKILL）。 */
 async function clearAll() {
   for (const name of ['Course', 'User', 'Skill', 'CreditPackage']) {
     if (dataSource.hasMetadata(name)) {

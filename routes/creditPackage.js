@@ -4,7 +4,7 @@ const router = express.Router()
 const { dataSource } = require('../db/data-source')
 const logger = require('../utils/logger')('CreditPackage')
 
-// 三個守門小函式——從上屆 week5 一路用到 capstone，W9 會搬進 controllers
+// 欄位檢查小工具
 function isUndefined (value) {
   return value === undefined
 }
@@ -17,7 +17,7 @@ function isNotValidInteger (value) {
   return typeof value !== 'number' || value < 0 || value % 1 !== 0
 }
 
-// 招式 1：find —— SELECT id, name, credit_amount, price FROM "CREDIT_PACKAGE"
+// 方案列表
 router.get('/', async (req, res, next) => {
   try {
     const packages = await dataSource.getRepository('CreditPackage').find({
@@ -33,7 +33,7 @@ router.get('/', async (req, res, next) => {
   }
 })
 
-// 招式 5：create + save
+// 新增方案
 // create() 只是在記憶體做一個物件（同步，不用 await）；save() 才真的寫進資料庫（要 await）
 router.post('/', async (req, res, next) => {
   try {
@@ -70,7 +70,7 @@ router.post('/', async (req, res, next) => {
   }
 })
 
-// 招式 6：delete —— DELETE FROM "CREDIT_PACKAGE" WHERE id = ...
+// 刪除方案
 router.delete('/:creditPackageId', async (req, res, next) => {
   try {
     const { creditPackageId } = req.params
