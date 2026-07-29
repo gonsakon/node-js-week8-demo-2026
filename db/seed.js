@@ -24,23 +24,23 @@ async function main() {
   const packageRepo = dataSource.getRepository('CreditPackage')
 
   // 1. 先種「被指著」的表：SKILL、USER（COURSE 的外來鍵指著它們）
-  const [weight, yoga, cycling] = await skillRepo.save([
-    { name: '重訓' },
-    { name: '瑜珈' },
-    { name: '飛輪' },
+  const [boxing, swimming, pilates] = await skillRepo.save([
+    { name: '拳擊' },
+    { name: '游泳' },
+    { name: '皮拉提斯' },
   ])
 
-  const [hagrid, mei] = await userRepo.save([
-    { name: '海格教練', email: 'coach1@livefit.tw', role: 'COACH' },
-    { name: '小美教練', email: 'coach2@livefit.tw', role: 'COACH' },
+  const [ming, hua] = await userRepo.save([
+    { name: '阿明教練', email: 'coach.ming@livefit.tw', role: 'COACH' },
+    { name: '小花教練', email: 'coach.hua@livefit.tw', role: 'COACH' },
   ])
 
   // 2. 再種 COURSE：relation 直接塞整個物件，TypeORM 自己把 id 填進 user_id / skill_id
   await courseRepo.save([
-    { name: '肌力入門班', description: '從零開始的重量訓練', start_at: '2026-08-03 19:00:00', end_at: '2026-08-03 20:30:00', max_participants: 10, User: hagrid, Skill: weight },
-    { name: '週末飛輪', description: '汗水淋漓的有氧時光', start_at: '2026-08-08 10:00:00', end_at: '2026-08-08 11:00:00', max_participants: 20, User: mei, Skill: cycling },
-    { name: '晨間瑜珈', description: '喚醒身體的一天', start_at: '2026-08-05 07:00:00', end_at: '2026-08-05 08:00:00', max_participants: 15, User: mei, Skill: yoga },
-    { name: '核心特訓', description: '腹肌是練出來的', start_at: '2026-08-06 19:00:00', end_at: '2026-08-06 20:00:00', max_participants: 12, User: hagrid, Skill: weight },
+    { name: '拳擊有氧', description: '邊出拳邊燃脂', start_at: '2026-08-03 19:00:00', end_at: '2026-08-03 20:00:00', max_participants: 16, user: ming, skill: boxing },
+    { name: '自由式入門', description: '從換氣開始練', start_at: '2026-08-05 07:00:00', end_at: '2026-08-05 08:00:00', max_participants: 8, user: hua, skill: swimming },
+    { name: '核心皮拉提斯', description: '躺著也很累', start_at: '2026-08-06 19:00:00', end_at: '2026-08-06 20:00:00', max_participants: 12, user: hua, skill: pilates },
+    { name: '水中體適能', description: '對膝蓋友善的全身運動', start_at: '2026-08-08 10:00:00', end_at: '2026-08-08 11:00:00', max_participants: 10, user: ming, skill: swimming },
   ])
 
   // 3. 組合包（單表，跟上面三張沒關聯）

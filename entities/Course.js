@@ -21,22 +21,35 @@ module.exports = new EntitySchema({
     },
     start_at: {
       type: 'timestamp',
+      nullable: false,
     },
     end_at: {
       type: 'timestamp',
+      nullable: false,
     },
     max_participants: {
       type: 'integer',
+      nullable: false,
+    },
+    created_at: {
+      type: 'timestamp',
+      createDate: true,
+      nullable: false,
+    },
+    updated_at: {
+      type: 'timestamp',
+      updateDate: true,
+      nullable: false,
     },
   },
   // 關聯寫在 relations，不用自己宣告 user_id / skill_id 欄位——joinColumn 會長出來
   relations: {
-    User: {
+    user: {
       target: 'User',                    // 指向哪個 entity（用它的 name）
       type: 'many-to-one',               // 多堂課 → 一位教練（W6 的一對多）
       joinColumn: { name: 'user_id' },   // 資料庫實際的外來鍵欄位名
     },
-    Skill: {
+    skill: {
       target: 'Skill',
       type: 'many-to-one',
       joinColumn: { name: 'skill_id' },
