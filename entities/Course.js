@@ -46,7 +46,7 @@ module.exports = new EntitySchema({
   relations: {
     user: {
       target: 'User',                    // 指向哪個 entity（用它的 name）
-      type: 'many-to-one',               // 多堂課 → 一位教練（W6 的一對多）
+      type: 'many-to-one',               // 站在 Course 的角度：多堂課 → 一位教練
       joinColumn: { name: 'user_id' },   // 資料庫實際的外來鍵欄位名
     },
     skill: {
