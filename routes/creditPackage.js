@@ -2,7 +2,6 @@ const express = require('express')
 
 const router = express.Router()
 const { dataSource } = require('../db/data-source')
-const logger = require('../utils/logger')('CreditPackage')
 
 // 欄位檢查小工具
 function isUndefined (value) {
@@ -28,7 +27,7 @@ router.get('/', async (req, res, next) => {
       data: packages
     })
   } catch (error) {
-    logger.error(error)
+    console.error(error)
     next(error)
   }
 })
@@ -65,7 +64,7 @@ router.post('/', async (req, res, next) => {
       data: result
     })
   } catch (error) {
-    logger.error(error)
+    console.error(error)
     next(error)
   }
 })
@@ -93,7 +92,7 @@ router.delete('/:creditPackageId', async (req, res, next) => {
       status: 'success'
     })
   } catch (error) {
-    logger.error(error)
+    console.error(error)
     next(error)
   }
 })
